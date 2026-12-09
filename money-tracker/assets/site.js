@@ -1,0 +1,10 @@
+[].forEach.call(document.querySelectorAll('.ibtn'),function(b){b.addEventListener('click',function(){var r=document.documentElement,t=r.dataset.theme==='light'?'dark':'light';r.dataset.theme=t;try{localStorage.setItem('theme',t)}catch(e){}})});
+function watchContents(links,headings){var ls=[].slice.call(document.querySelectorAll(links));if(!ls.length||!('IntersectionObserver'in window))return;var m={};ls.forEach(function(a){m[a.hash.slice(1)]=a});var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){ls.forEach(function(a){a.classList.remove('on')});var a=m[e.target.id];a&&a.classList.add('on')}})},{rootMargin:'-88px 0px -70% 0px'});document.querySelectorAll(headings).forEach(function(h){io.observe(h)})}
+watchContents('.toc a','.doc h2[id]');watchContents('.otp a','.art h2[id]');
+(function(){var g=document.querySelector('nav.gnav'),k='gnav';if(!g)return;var y=null;try{y=sessionStorage.getItem(k)}catch(e){}if(y!==null)g.scrollTop=+y;var c=g.querySelector('[aria-current]');if(c){var t=c.getBoundingClientRect(),b=g.getBoundingClientRect();if(t.top<b.top||t.bottom>b.bottom)g.scrollTop+=t.top-b.top-(g.clientHeight-t.height)/2}addEventListener('pagehide',function(){try{sessionStorage.setItem(k,g.scrollTop)}catch(e){}})})();
+(function(){var q=document.getElementById('q'),r=document.getElementById('res'),x=document.getElementById('gidx');if(!q||!r||!x)return;var D=JSON.parse(x.textContent),lang=document.documentElement.lang;
+function n(s){return s.toLocaleLowerCase(lang).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\u0131/g,'i')}
+function e(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+D.forEach(function(d){d.n=n(d.t+' '+d.s+' '+d.k)});
+q.addEventListener('input',function(){var v=n(q.value.trim());if(!v){r.style.display='none';r.innerHTML='';return}var ws=v.split(/\s+/),h=D.filter(function(d){return ws.every(function(w){return d.n.indexOf(w)>=0})}).slice(0,8);
+r.style.display='block';r.innerHTML=h.length?h.map(function(d){return '<a href="'+d.u+'"><b>'+e(d.t)+'</b><span>'+e(d.s)+'</span></a>'}).join(''):'<div class="none">'+e(r.dataset.none)+'</div>'})})();
