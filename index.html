@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Softycodelab</title>
-<meta name="description" content="Apps for everyday things: To the Penny, Playpile and toDoly.">
+<meta name="description" content="Apps for everyday things: Next Book, To the Penny, Playpile and toDoly.">
 <link rel="alternate" hreflang="en" href="https://softycodelab.github.io/">
 <link rel="alternate" hreflang="tr" href="https://softycodelab.github.io/tr/">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <meta property="og:title" content="Softycodelab">
-<meta property="og:description" content="Apps for everyday things: To the Penny, Playpile and toDoly.">
+<meta property="og:description" content="Apps for everyday things: Next Book, To the Penny, Playpile and toDoly.">
 <script>try{var q=new URLSearchParams(location.search).get('lang');if(q)localStorage.setItem('lang',q);var l=q||localStorage.getItem('lang');if(!l&&/^tr\b/i.test(navigator.language||''))location.replace('tr/');}catch(e){}</script>
 <link rel="preload" href="assets/fonts/InterDisplay-SemiBold.woff" as="font" type="font/woff" crossorigin>
 <style>
@@ -98,6 +98,12 @@ section{padding:120px 0 0}
 .penny .ph{position:relative;left:auto;bottom:auto;transform:none;width:250px}
 .penny .ph:nth-child(2){margin-top:70px}
 
+.book{background:#15171b radial-gradient(ellipse 60% 70% at 78% 10%,#3d3622,rgba(61,54,34,0) 70%);color:#eceae6}
+.book .links a:first-child{background:#8fb0e8;color:#10161f}
+.book .status{background:rgba(143,176,232,.14);color:#a9c2ee;box-shadow:inset 0 0 0 1px rgba(143,176,232,.35)}
+.book .shots{position:absolute;right:48px;top:56px;display:flex;gap:22px}
+.book .ph{position:relative;left:auto;bottom:auto;transform:none;width:250px;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 40px 80px -20px rgba(0,0,0,.6)}
+.book .ph:nth-child(2){margin-top:70px}
 .pile{background:var(--plum);color:#f4f1ec}
 .pile .links a{background:var(--ember);color:#1b1410}
 .pile .status{background:rgba(239,156,85,.14);color:var(--ember);box-shadow:inset 0 0 0 1px rgba(239,156,85,.35)}
@@ -178,12 +184,12 @@ footer .note{font-size:14px;color:var(--muted);max-width:30ch;margin:12px 0 0}
  .head{flex-direction:column;align-items:flex-start;gap:16px}
  .grid,.three,.posts,.studio{grid-template-columns:1fr}
  .tile.wide{flex-direction:column;padding:32px;min-height:0}
- .penny .shots{position:relative;left:auto;right:auto;top:auto;margin:36px 0 -150px;justify-content:center;gap:14px}
+ .penny .shots,.book .shots{position:relative;left:auto;right:auto;top:auto;margin:36px 0 -150px;justify-content:center;gap:14px}
  .hero .cta{flex-direction:column;align-items:stretch;max-width:320px;margin:0 auto}
  .btn{white-space:nowrap;justify-content:center}
  .status{position:static;align-self:flex-start;margin-bottom:18px;order:-1}
- .penny .ph{width:46%;max-width:200px}
- .penny .ph:nth-child(2){margin-top:40px}
+ .penny .ph,.book .ph{width:46%;max-width:200px}
+ .penny .ph:nth-child(2),.book .ph:nth-child(2){margin-top:40px}
  .tile{min-height:0;padding:30px}
  .todo .big{margin-top:40px;width:150px;height:150px;border-radius:36px}
  .screens{grid-template-columns:1fr;padding:32px;gap:36px}
@@ -193,35 +199,60 @@ footer .note{font-size:14px;color:var(--muted);max-width:30ch;margin:12px 0 0}
  .steps div,.steps div+div{padding:24px 16px 24px 0;border-left:0}
  footer .c{grid-template-columns:1fr 1fr}
 }
+
+/* 2x2 app grid (11 Dec 2026) */
+.grid .tile{min-height:600px}
+.grid .tile .info{margin-bottom:44px}
+.grid .tile.book,.grid .tile.penny{flex-direction:column;padding:36px}
+.grid .tile > .ph{position:relative;left:auto;right:auto;top:auto;bottom:auto;transform:none;flex:none;width:250px;margin:44px auto -230px;margin-top:auto;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 40px 80px -20px rgba(0,0,0,.55)}
+.grid .tile.penny > .ph{box-shadow:0 0 0 1px rgba(0,0,0,.06),0 40px 80px -24px rgba(13,42,43,.45)}
+@media (max-width:980px){.grid .tile{min-height:0;padding:30px}.grid .tile > .ph{width:220px;margin:36px auto -190px}.grid .tile.todo{padding-bottom:34px}}
+
+/* screens of every app (11 Dec 2026) */
+.group+.group{margin-top:48px}
+.gname{display:flex;align-items:center;gap:12px;font-family:"Inter Display";font-weight:600;font-size:22px;letter-spacing:-.02em;margin:0 0 18px}
+.gname img{width:36px;height:36px;border-radius:9px;box-shadow:0 0 0 1px rgba(0,0,0,.06)}
+.card .crop img{align-self:flex-start;height:auto;flex:none}
+.card .crop.book{background:#ece8df}.card .crop.pile{background:#ebe8f1}
 </style>
 </head>
 <body>
 
 <header class="nav"><div class="c">
  <a class="logo" href="./"><svg viewBox="0 0 22 22" aria-hidden="true"><rect width="22" height="22" rx="6" fill="#111112"/><rect x="5" y="6" width="12" height="3" rx="1.5" fill="#f3c548"/><rect x="5" y="13" width="8" height="3" rx="1.5" fill="#fff"/></svg>Softycodelab</a>
- <ul><li><a href="#apps">Apps</a></li><li><a href="#details">Details</a></li></ul>
+ <ul><li><a href="#apps">Apps</a></li><li><a href="#screens">Screens</a></li></ul>
  <div class="end"><a href="tr/" hreflang="tr" lang="tr">TR</a><a class="btn" href="#contact">Contact</a></div>
 </div></header>
 
 <main>
 <div class="hero c">
- <a class="chip" href="game-backlog/en/"><b>New</b><span>Playpile is coming to Google Play</span><span>→</span></a>
+ <a class="chip" href="book-backlog/en/"><b>New</b><span>Next Book is coming to Google Play</span><span>→</span></a>
  <h1 class="display">Apps for everyday things</h1>
- <p class="sub">To the Penny, Playpile and toDoly</p>
+ <p class="sub">Next Book, To the Penny, Playpile and toDoly</p>
  <div class="cta"><a class="btn lg" href="#apps">Apps</a><a class="btn lg ghost" href="#contact">Contact</a></div>
 </div>
 <div class="stage" aria-hidden="true">
  <div class="ph p3"><img src="money-tracker/screens/analysis-phone-light-en.webp" alt=""></div>
  <div class="ph p1"><img src="game-backlog/screens/game-phone-dark-en.webp" alt=""></div>
- <div class="ph p0"><img src="money-tracker/screens/overview-phone-light-en.webp" alt=""></div>
+ <div class="ph p0"><img src="book-backlog/screens/shelf-phone-dark-en.webp" alt=""></div>
  <div class="ph p2"><img src="game-backlog/screens/overview-phone-light-en.webp" alt=""></div>
- <div class="ph p4"><img src="money-tracker/screens/card-phone-light-en.webp" alt=""></div>
+ <div class="ph p4"><img src="money-tracker/screens/overview-phone-light-en.webp" alt=""></div>
 </div>
 
 <section id="apps"><div class="c">
  <div class="head"><h2 class="display">Apps</h2></div>
  <div class="grid">
-  <article class="tile wide penny">
+  <article class="tile book">
+   <span class="status">Coming soon</span>
+   <div class="info">
+    <div class="appid"><img src="book-backlog/assets/icon-180.png" alt=""><div><span>Reading log</span></div></div>
+    <h3 class="display">Next Book</h3>
+    <p>For keeping track of the books you read and the page you are on. The books you finish stand on a shelf for each year.</p>
+    <div class="links"><a href="book-backlog/en/">Visit the site</a></div>
+   </div>
+   <div class="ph" aria-hidden="true"><img src="book-backlog/screens/shelf-phone-dark-en.webp" alt=""></div>
+  </article>
+  <article class="tile penny">
    <span class="status">On Google Play</span>
    <div class="info">
     <div class="appid"><img src="money-tracker/assets/favicon-192.png" alt=""><div><span>Money tracker</span></div></div>
@@ -229,7 +260,7 @@ footer .note{font-size:14px;color:var(--muted);max-width:30ch;margin:12px 0 0}
     <p>For tracking spending, credit card debt and instalments.</p>
     <div class="links"><a href="money-tracker/en/">Visit the site</a><a href="https://play.google.com/store/apps/details?id=com.softycode.moneytracker">Google Play ↗</a></div>
    </div>
-   <div class="shots" aria-hidden="true"><div class="ph"><img src="money-tracker/screens/overview-phone-light-en.webp" alt=""></div><div class="ph"><img src="money-tracker/screens/card-phone-light-en.webp" alt=""></div></div>
+   <div class="ph" aria-hidden="true"><img src="money-tracker/screens/overview-phone-light-en.webp" alt=""></div>
   </article>
   <article class="tile pile">
    <span class="status">Coming soon</span>
@@ -249,24 +280,21 @@ footer .note{font-size:14px;color:var(--muted);max-width:30ch;margin:12px 0 0}
     <p>Daily plans and habit tracking.</p>
     <div class="links"><a href="https://play.google.com/store/apps/details?id=com.softycodelab.todoly">Google Play ↗</a><a href="todoly/privacy/">Privacy</a></div>
    </div>
-   <img class="big" src="todoly/icon.png" alt="">
   </article>
  </div>
 </div></section>
 
-<section id="details"><div class="c">
- <div class="head"><h2 class="display">Screens from To the Penny</h2></div>
- <div class="three">
-  <div class="card"><div class="crop c"><img src="money-tracker/screens/hide-amounts-phone-light-en.webp" alt="Summary screen with amounts hidden"></div><div class="txt"><h3>Hiding amounts</h3></div></div>
-  <div class="card"><div class="crop b"><img src="money-tracker/screens/backup-phone-light-en.webp" alt="Backup screen"></div><div class="txt"><h3>Google Drive backup</h3></div></div>
-  <div class="card"><div class="crop"><img src="money-tracker/screens/analysis-phone-light-en.webp" alt="Monthly analysis screen"></div><div class="txt"><h3>Monthly analysis</h3></div></div>
- </div>
+<section id="screens"><div class="c">
+ <div class="head"><h2 class="display">Screens</h2></div>
+  <div class="group"><h3 class="gname"><img src="book-backlog/assets/icon-180.png" alt="">Next Book</h3><div class="three"><div class="card"><div class="crop book"><img src="book-backlog/screens/home-phone-light-en.webp" alt="Home screen" loading="lazy"></div><div class="txt"><h3>Books in progress and pages read</h3></div></div><div class="card"><div class="crop book"><img src="book-backlog/screens/shelf-phone-light-en.webp" alt="My Library screen" loading="lazy"></div><div class="txt"><h3>Shelf by year</h3></div></div><div class="card"><div class="crop book"><img src="book-backlog/screens/stats-phone-light-en.webp" alt="Statistics screen" loading="lazy"></div><div class="txt"><h3>Reading goal and statistics</h3></div></div></div></div>
+  <div class="group"><h3 class="gname"><img src="money-tracker/assets/favicon-192.png" alt="">To the Penny</h3><div class="three"><div class="card"><div class="crop c"><img src="money-tracker/screens/hide-amounts-phone-light-en.webp" alt="Summary screen with amounts hidden" loading="lazy"></div><div class="txt"><h3>Hiding amounts</h3></div></div><div class="card"><div class="crop b"><img src="money-tracker/screens/backup-phone-light-en.webp" alt="Backup screen" loading="lazy"></div><div class="txt"><h3>Google Drive backup</h3></div></div><div class="card"><div class="crop "><img src="money-tracker/screens/analysis-phone-light-en.webp" alt="Monthly analysis screen" loading="lazy"></div><div class="txt"><h3>Monthly analysis</h3></div></div></div></div>
+  <div class="group"><h3 class="gname"><img src="game-backlog/assets/icon-180.png" alt="">Playpile</h3><div class="three"><div class="card"><div class="crop pile"><img src="game-backlog/screens/library-phone-light-en.webp" alt="All games screen" loading="lazy"></div><div class="txt"><h3>Game library</h3></div></div><div class="card"><div class="crop pile"><img src="game-backlog/screens/queue-phone-light-en.webp" alt="Queue screen" loading="lazy"></div><div class="txt"><h3>Play queue</h3></div></div><div class="card"><div class="crop pile"><img src="game-backlog/screens/session-phone-light-en.webp" alt="Session finished screen" loading="lazy"></div><div class="txt"><h3>Logging a session</h3></div></div></div></div>
 </div></section>
 
 <section><div class="c">
  <div class="screens">
   <div>
-   <h2 class="display">Tablet and foldable support</h2>
+   <h2 class="display">Also works on tablets and foldables</h2>
    <div class="sizes"><span>Phone</span><span>Foldable</span><span>7” tablet</span><span>10” tablet</span></div>
   </div>
   <div class="tablet"><img src="game-backlog/screens/all-tablet10-tablet-light-en.webp" alt="Playpile on a tablet"></div>
@@ -284,7 +312,7 @@ footer .note{font-size:14px;color:var(--muted);max-width:30ch;margin:12px 0 0}
 <footer>
  <div class="c">
   <div><a class="logo" href="./"><svg viewBox="0 0 22 22" aria-hidden="true"><rect width="22" height="22" rx="6" fill="#111112"/><rect x="5" y="6" width="12" height="3" rx="1.5" fill="#f3c548"/><rect x="5" y="13" width="8" height="3" rx="1.5" fill="#fff"/></svg>Softycodelab</a></div>
-  <div><h4>Apps</h4><ul><li><a href="money-tracker/en/">To the Penny</a></li><li><a href="game-backlog/en/">Playpile</a></li><li><a href="https://play.google.com/store/apps/details?id=com.softycodelab.todoly">toDoly</a></li></ul></div>
+  <div><h4>Apps</h4><ul><li><a href="book-backlog/en/">Next Book</a></li><li><a href="money-tracker/en/">To the Penny</a></li><li><a href="game-backlog/en/">Playpile</a></li><li><a href="https://play.google.com/store/apps/details?id=com.softycodelab.todoly">toDoly</a></li></ul></div>
   <div><h4>Contact</h4><ul><li><a href="mailto:softycode.lab@gmail.com">Email</a></li><li><a href="tr/" hreflang="tr" lang="tr">Türkçe</a></li></ul></div>
  </div>
  <div class="legal"><div class="c"><span>© 2026 Softycodelab</span></div></div>
