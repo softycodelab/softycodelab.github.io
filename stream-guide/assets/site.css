@@ -3,8 +3,8 @@
 @font-face{font-family:'Figtree';font-style:normal;font-weight:500;font-display:swap;src:url(../fonts/Figtree-Medium.woff2) format('woff2')}
 @font-face{font-family:'Figtree';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/Figtree-Regular.woff2) format('woff2')}
 @font-face{font-family:'Figtree';font-style:normal;font-weight:600;font-display:swap;src:url(../fonts/Figtree-SemiBold.woff2) format('woff2')}
-:root{--bg:#0F1115;--sf:#1A1D23;--rs:#22262D;--tx:#F1F2F4;--mu:#A3A8B3;--ln:#2C3038;--ls:#6E7480;--ac:#7AA2FF;--at:#8DB0FF;--oa:#0B1A3D;--lv:#FF5B4F;--r:12px;--w:1120px;color-scheme:dark}
-:root[data-theme=light]{--bg:#FFFFFF;--sf:#F3F4F6;--rs:#FFFFFF;--tx:#15171C;--mu:#555B66;--ln:#E3E5E9;--ls:#80868F;--ac:#2457D6;--at:#2457D6;--oa:#FFFFFF;--lv:#D2372B;color-scheme:light}
+:root{--bg:#0f1218;--sf:#171b23;--rs:#1c212b;--tx:#f2f3f5;--mu:#8d95a3;--ln:#262b36;--ls:#6b7383;--ac:#2f6fe0;--at:#9bbcff;--oa:#ffffff;--lv:#d93b41;--r:12px;--w:1120px;color-scheme:dark}
+:root[data-theme=light]{--bg:#f6f7f9;--sf:#ffffff;--rs:#e8eaef;--tx:#16181d;--mu:#5a616d;--ln:#dfe2e8;--ls:#7f8693;--ac:#2f6fe0;--at:#1f60d2;--oa:#ffffff;--lv:#d93b41;color-scheme:light}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:88px}
 body{margin:0;background:var(--bg);color:var(--tx);font:400 16px/1.6 'Figtree',system-ui,sans-serif}
